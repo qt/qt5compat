@@ -1,5 +1,7 @@
 // Copyright (C) 2018 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial
+// Qt-Security score:critical reason:data-parser
+// ### de-inline more functions
 
 #ifndef QTEXTCODEC_H
 #define QTEXTCODEC_H

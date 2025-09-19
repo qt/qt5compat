@@ -1,6 +1,8 @@
 // Copyright (C) 2018 The Qt Company Ltd.
 // Copyright (C) 2018 Intel Corporation.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial
+// Qt-Security score:significant reason:trivial-impl-only
+// ### de-inline everything
 
 #ifndef QUTFCODEC_P_H
 #define QUTFCODEC_P_H

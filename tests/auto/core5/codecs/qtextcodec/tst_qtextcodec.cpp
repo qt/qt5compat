@@ -2127,10 +2127,10 @@ void tst_QTextCodec::codecForHtml_data()
     html = "<!DOCTYPE html><html><head><meta charset= utf-8 ><title>Test</title></head>";
     QTest::newRow("UTF-8, > terminator with spaces") << html << noDefault << 106;
 
-    html = "<!DOCTYPE html><html><head><meta charset= utf/8 ><title>Test</title></head>";
-    QTest::newRow("UTF-8, > teminator with early backslash)") << html << noDefault << 106;
-
     // Test invalid charsets.
+    html = "<!DOCTYPE html><html><head><meta charset= utf/8 ><title>Test</title></head>";
+    QTest::newRow("UTF-8, > teminator with early backslash)") << html << noDefault << fallback;
+
     html = "<html><head><meta http-equiv=\"content-type\" content=\"text/html; charset=invalid-foo\" /></head></html>";
     QTest::newRow("invalid charset, no default") << html << noDefault << fallback;
     QTest::newRow("invalid charset, default UTF-8") << html << 106 << 106;

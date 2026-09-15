@@ -16,8 +16,8 @@
 #include <QtCore/qloggingcategory.h>
 #include "qstringlist.h"
 #include "qvarlengtharray.h"
-
 #include <private/qcoreapplication_p.h>
+#include <QtCore/private/qstringconverter_p.h>
 
 #include "qutfcodec_p.h"
 #include "qlatincodec_p.h"
@@ -59,6 +59,8 @@
 #endif
 
 QT_BEGIN_NAMESPACE
+
+using namespace Qt::StringLiterals;
 
 Q_STATIC_LOGGING_CATEGORY(lcTextCodec, "qt.core5compat.qtextcodec");
 
@@ -1113,32 +1115,8 @@ QTextCodec *QTextCodec::codecForHtml(const QByteArray &ba, QTextCodec *defaultCo
 {
     // determine charset
     QTextCodec *c = QTextCodec::codecForUtfText(ba, nullptr);
-    if (!c) {
-        static Q_RELAXED_CONSTEXPR auto matcher = qMakeStaticByteArrayMatcher("meta ");
-        QByteArray header = ba.left(1024).toLower();
-        qsizetype pos = matcher.indexIn(header);
-        if (pos != -1) {
-            static Q_RELAXED_CONSTEXPR auto matcher = qMakeStaticByteArrayMatcher("charset=");
-            pos = matcher.indexIn(header, pos);
-            if (pos != -1) {
-                pos += qstrlen("charset=");
-
-                qsizetype pos2 = pos;
-                // The attribute can be closed with either """, "'", ">" or "/",
-                // none of which are valid charset characters.
-                while (++pos2 < header.size()) {
-                    char ch = header.at(pos2);
-                    if (ch == '\"' || ch == '\'' || ch == '>') {
-                        QByteArray name = header.mid(pos, pos2 - pos);
-                        if (name == "unicode") // QTBUG-41998, ICU will return UTF-16.
-                            name = QByteArrayLiteral("UTF-8");
-                        c = QTextCodec::codecForName(name);
-                        return c ? c : defaultCodec;
-                    }
-                }
-            }
-        }
-    }
+    if (!c)
+        c = QTextCodec::codecForName(qParseHtmlMetaForEncoding(ba));
     if (!c)
         c = defaultCodec;
 

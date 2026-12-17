@@ -16,10 +16,9 @@ endif()
 qt_internal_add_benchmark(tst_bench_qtextcodec
     SOURCES
         main.cpp
+    TESTDATA
+        utf-8.txt
     LIBRARIES
         Qt::Core5Compat
         Qt::Test
 )
-
-#### Keys ignored in scope 1:.:.:qtextcodec.pro:<TRUE>:
-# TESTDATA = "utf-8.txt"
